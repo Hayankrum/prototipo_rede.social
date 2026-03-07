@@ -70,7 +70,15 @@
           <i class="fas fa-user"></i>
         </div>
         <div class="chat-header-info">
-          <div class="chat-header-name">{{ active_user }}</div>
+          <div class="chat-header-name">
+            {% if active_user %}
+            <a href="{% url 'ver_perfil' username=active_user %}">
+              {{ active_user }}
+            </a>
+            {% else %}
+            <span>Usuário removido</span>
+            {% endif %}
+          </div>
         </div>
       </div>
 
